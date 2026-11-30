@@ -5,14 +5,61 @@
 <a class="back" href="/#work">← Back to work</a>
 <p class="micro">Case study &nbsp;/&nbsp; 04</p>
 <h1>Canvas + Inspect</h1>
-<p class="lead">An internal design review tool I built with Claude Code to give stakeholders a familiar way to review designs in the browser.</p>
+<p class="lead">I built a browser tool with Claude Code so stakeholders could compare working screens, inspect an element, and send feedback attached to the exact part of the design they wanted changed.</p>
+<dl><div><dt>Role</dt><dd>Designer and builder</dd></div><div><dt>Platform</dt><dd>Web</dd></div><div><dt>Scope</dt><dd>Internal design review tool</dd></div></dl>
 <figure class="figure"><img src="/assets/work/canvas-inspect/screens/inspector-overview.png" width="1920" height="1080" alt="Canvas + Inspect showing a selected button, its dimensions and typography, and the review toolbar."></figure>
-<section class="case-brief" aria-label="Project overview">
-<div><h2>The challenge</h2><p>Our stakeholders were used to reviewing work in Figma. As more designs took shape in code, they still needed a shared place to compare screens, inspect details, and leave feedback on specific elements.</p></div>
-<div><h2>The solution</h2><p>A freeform canvas brings the design flows together. An inspection and commenting overlay lets reviewers work directly on the UI and hand structured feedback back to Claude Code.</p></div>
+<nav class="case-links" aria-label="In this case study"><span class="micro">In this study</span>
+  <a href="#challenge">Challenge</a>
+  <a href="#approach">Process</a>
+  <a href="#solution">Solution</a>
+  <a href="#impact">Impact</a>
+  <a href="#reflection">Reflection</a>
+</nav>
+<section class="case-section" id="challenge">
+  <h2>Challenge</h2>
+  <div>
+    <h3>Bring a familiar review process to a working prototype</h3>
+    <p>Our stakeholders were used to opening Figma, comparing frames, and pointing to a detail. As I started designing in Claude Code, the screens lived in the browser. A comment like “the spacing on this button” needed a way to travel back to the right element in the right version.</p>
+    <p>The tool needed to support both sides of that conversation. Reviewers needed a familiar place to look and comment. I needed enough context to make the change in the source.</p>
+  </div>
 </section>
-<nav class="case-links" aria-label="In this case study"><a href="#approach">Approach</a><a href="#decision">Key decision</a><a href="#solution">Solution</a></nav>
-<section class="case-section" id="approach"><h2>The Approach</h2><div><h3>A board for comparing real screens</h3><p>I put flows, screens, and variations on one zoomable board. Each preview runs the actual component with sample data, so stakeholders can review realistic states and compare alternatives side by side.</p><h3>An inspector for reviewing details</h3><p>Stakeholders can select an element to see its size, spacing, and typography. I kept these tools in the browser so reviewers could carry out familiar checks on code-built screens.</p><figure class="figure"><iframe src="/assets/work/canvas-inspect/demos/canvas-navigation.html" title="Every flow on one board" loading="lazy" style="display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px"></iframe><figcaption><strong>Every flow on one board.</strong> Slides, flows and full-UI screens sit side by side. Drag to pan, ⌘ + scroll to zoom, Fit all to see everything. Click a name to copy it.</figcaption></figure><figure class="figure"><iframe src="/assets/work/canvas-inspect/demos/inspect-an-element.html" title="Inspect any element" loading="lazy" style="display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px"></iframe><figcaption><strong>Inspect any element.</strong> Hover for the size, click for box model, type and colours. Click a value to copy it; hover another element to measure the gap.</figcaption></figure></div></section>
-<section class="case-section" id="decision"><h2>The Key Decision</h2><div><h3>Keep feedback attached to the UI</h3><p>A pinned comment stays with its element as the board moves or zooms. Open comments can be copied as structured feedback that includes the element label, selector, and size. That gives Claude Code a concrete starting point for editing the source.</p><figure class="figure"><iframe src="/assets/work/canvas-inspect/demos/pin-a-comment.html" title="Comment on the real UI" loading="lazy" style="display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px"></iframe><figcaption><strong>Comment on the real UI.</strong> Pin a numbered comment to the exact element. It stays attached as the canvas pans and zooms.</figcaption></figure><figure class="figure"><iframe src="/assets/work/canvas-inspect/demos/feedback-to-fixes.html" title="Turn comments into fixes" loading="lazy" style="display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px"></iframe><figcaption><strong>Turn comments into fixes.</strong> ⌘K copies every open comment with its element, selector and size. Paste it to the design agent and it edits the source.</figcaption></figure></div></section>
-<section class="case-section" id="solution"><h2>The Solution</h2><div><h3>Make sharing part of the review</h3><p>Reviewers can capture a screen or element at full resolution regardless of zoom. For a live walkthrough, presentation mode follows the board in reading order and returns to the previous canvas view on exit.</p><figure class="figure"><iframe src="/assets/work/canvas-inspect/demos/capture-a-screen.html" title="Screenshots in one click" loading="lazy" style="display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px"></iframe><figcaption><strong>Screenshots in one click.</strong> Capture an element, its frame, the screen or a whole canvas item as a 2x PNG, whatever the zoom.</figcaption></figure><figure class="figure"><iframe src="/assets/work/canvas-inspect/demos/present-the-board.html" title="Present straight from the canvas" loading="lazy" style="display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px"></iframe><figcaption><strong>Present straight from the canvas.</strong> Present walks the board in reading order, full screen, with a HUD. Esc puts the camera back where it was.</figcaption></figure></div></section>
+<section class="case-section" id="approach">
+  <h2>Process</h2>
+  <div>
+    <h3>Put variations side by side</h3>
+    <p>I kept each version as a named item on a zoomable board. Each preview runs the actual component with sample data. Adding a variation leaves the original in place, so a reviewer can move between the two and compare the same state.</p>
+    <figure class="figure"><iframe src="/assets/work/canvas-inspect/demos/canvas-navigation.html" title="Every flow on one board" loading="lazy" style="display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px"></iframe><figcaption><strong>Compare the flow.</strong> Fit all shows the sequence, then zoom brings one screen back into view.</figcaption></figure>
+    <h3 id="decision">Anchor the discussion to an element</h3>
+    <p>The key decision was to keep each comment attached to the selected element as the board moves. A reviewer can describe what needs changing in their own words. The tool records the element details needed for the handoff.</p>
+    <figure class="figure"><iframe src="/assets/work/canvas-inspect/demos/pin-a-comment.html" title="Comment on the real UI" loading="lazy" style="display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px"></iframe><figcaption><strong>Pin a comment.</strong> The numbered note stays with its target as the reviewer pans and zooms.</figcaption></figure>
+  </div>
+</section>
+<section class="case-section" id="solution">
+  <h2>Solution</h2>
+  <div>
+    <h3>Inspect the detail under discussion</h3>
+    <p>Selecting a control reveals its dimensions, padding, type, and colours. Hovering a second element shows the gap between them. Reviewers can copy a value directly from the panel.</p>
+    <figure class="figure"><iframe src="/assets/work/canvas-inspect/demos/inspect-an-element.html" title="Inspect any element" loading="lazy" style="display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px"></iframe><figcaption><strong>Inspect the selected button.</strong> The inspector shows the size and padding of Start workout alongside its typography and colours.</figcaption></figure>
+    <h3>Take review notes back to the source</h3>
+    <p>I added a command to copy open comments with each target’s label, selector, and dimensions. I can give that text to Claude Code, edit the component, and return to the same board to review the change.</p>
+    <figure class="figure"><iframe src="/assets/work/canvas-inspect/demos/feedback-to-fixes.html" title="Turn comments into fixes" loading="lazy" style="display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px"></iframe><figcaption><strong>Copy open feedback.</strong> Each note travels with the information needed to locate its element.</figcaption></figure>
+    <h3>Share a detail or walk through the flow</h3>
+    <p>For an asynchronous review, a reviewer can export a selected element, frame, or screen at full resolution regardless of the current zoom. For a meeting, presentation mode steps through the board in reading order and restores the previous view on exit.</p>
+    <figure class="figure"><iframe src="/assets/work/canvas-inspect/demos/capture-a-screen.html" title="Screenshots in one click" loading="lazy" style="display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px"></iframe><figcaption><strong>Capture a detail.</strong> The capture controls let a reviewer choose how much of the surrounding screen to include.</figcaption></figure>
+    <figure class="figure"><iframe src="/assets/work/canvas-inspect/demos/present-the-board.html" title="Present straight from the canvas" loading="lazy" style="display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px"></iframe><figcaption><strong>Present the sequence.</strong> Each item fills the viewport in turn. Exiting returns the reviewer to their place on the board.</figcaption></figure>
+  </div>
+</section>
+<section class="case-section" id="impact">
+  <h2>Impact</h2>
+  <div>
+    <p>The handoff now includes both the requested change and its location. A stakeholder can pin a note to a button, and I can carry that note into Claude Code with the button’s selector and size. The component, its alternatives, and the discussion are available in the same review space.</p>
+  </div>
+</section>
+<section class="case-section" id="reflection">
+  <h2>Reflection</h2>
+  <div>
+    <p>The part of the Figma workflow worth carrying over was the ability to point at something together. Keeping that reference intact turned out to matter as much as displaying the spacing or type value itself.</p>
+    <p>In a follow-up review, I’d ask someone to flag a detail that appears in two versions of a screen, then hand the exported note to a colleague. I’d check whether they could find the intended version and understand the change without a separate explanation.</p>
+  </div>
+</section>
 <a class="next" href="/#work"><span class="micro">Portfolio</span><h2>Back to work</h2></a></main><footer><span>© Yogesh Bhusara</span><a href="#top">Back to top</a></footer></div></body></html>
