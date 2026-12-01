@@ -376,6 +376,8 @@ body { font-size:var(--type-body); font-weight:400; }
 .project-track .card { display:block; position:relative; height:100%; overflow:visible; border:0; border-radius:16px; background:transparent; }
 .project-track .project-preview { position:relative; height:100%; width:100%; border-radius:16px; }
 .project-track .project-preview .plate { height:100%; aspect-ratio:auto; border-radius:16px; box-shadow:0 2px 3px #00000008,0 6px 12px #00000008; }
+.project-track .plate.project-cover { display:block; width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; }
+.project-track .project-preview .project-cover { height:100%; }
 .project-track .project-preview-label,.gallery-case {
   display:inline-flex; align-items:center; gap:var(--space-2); position:absolute; z-index:3;
   bottom:var(--space-4); min-height:36px; padding:var(--space-2) var(--space-3);
