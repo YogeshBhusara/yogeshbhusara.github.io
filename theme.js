@@ -17,6 +17,10 @@
     const theme = preference ?? (systemTheme.matches ? 'dark' : 'light');
     document.documentElement.dataset.theme = theme;
     if (!toggle) return;
+    document.querySelectorAll('img[data-dark-src]').forEach(image => {
+      if (theme === 'dark') image.srcset = image.dataset.darkSrc;
+      else image.removeAttribute('srcset');
+    });
     toggle.setAttribute('aria-pressed', String(theme === 'dark'));
     toggle.title = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
   }

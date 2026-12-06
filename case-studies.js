@@ -11,11 +11,13 @@
  const content=dialog.querySelector('.case-sheet-content');
  const close=()=>dialog.close();dialog.querySelector('.sheet-close').addEventListener('click',close);
  dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close();}});
- dialog.addEventListener('close',()=>{opening++;document.body.style.overflow=oldOverflow||'';content.replaceChildren();opener?.focus({preventScroll:true});});
+ dialog.addEventListener('close',()=>{opening++;document.body.style.overflow=oldOverflow||'';content.replaceChildren();if(document.activeElement===document.body)opener?.focus({preventScroll:true});});
  async function open(link){
   const url=link.href;
-  const token=++opening;if(!dialog.contains(link))opener=link;
+  const token=++opening;if(!dialog.open)opener=link;
   if(!dialog.open){oldOverflow=document.body.style.overflow;document.body.style.overflow='hidden';dialog.showModal();}
+  dialog.setAttribute('aria-label','Case study');
+  dialog.scrollTop=0;
   content.innerHTML='<p class="sheet-loading" role="status">Opening case study…</p>';
   dialog.querySelector('.sheet-close').focus();
   try{
@@ -28,10 +30,31 @@
    content.replaceChildren(article);dialog.scrollTop=0;
    dialog.setAttribute('aria-label',article.querySelector('h1').textContent);
    if(main.dataset.payload)init(article);else{article.querySelector('.back')?.remove();const hero=article.querySelector(':scope > .figure'),lead=article.querySelector('.lead');if(hero&&lead)lead.after(hero);}
-  }catch{if(token===opening)content.innerHTML='<p role="alert">This case study could not load. Please close it and try again.</p>';}
+  }catch{
+   if(token!==opening||!dialog.open)return;
+   const message=document.createElement('p');
+   message.setAttribute('role','alert');
+   message.textContent='The case study couldn’t load.';
+   const retry=document.createElement('button');
+   retry.type='button';retry.className='case-retry';retry.textContent='Try again';
+   retry.addEventListener('click',()=>open(link),{once:true});
+   content.replaceChildren(message,retry);
+  }
  }
  document.addEventListener('click',e=>{
   const link=e.target.closest('a');if(!link||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;
+  const fragment=link.getAttribute('href');
+  if(dialog.open && dialog.contains(link) && fragment?.startsWith('#') && fragment.length>1){
+   const target=dialog.querySelector('#'+CSS.escape(fragment.slice(1)));
+   if(!target)return;
+   e.preventDefault();
+   const heading=target.matches('h1,h2,h3')?target:target.querySelector('h1,h2,h3')||target;
+   const toolbarBottom=dialog.querySelector('.case-sheet-top').getBoundingClientRect().bottom;
+   dialog.scrollBy({top:heading.getBoundingClientRect().top-toolbarBottom-16,behavior:'instant'});
+   heading.tabIndex=-1;
+   heading.focus({preventScroll:true});
+   return;
+  }
   const url=new URL(link.href,location.href);
   if(!dialog.isConnected||url.origin!==location.origin||!link.closest('.project-track,.case-sheet'))return;
   if(dialog.contains(link) && url.pathname==='/' && url.hash==='#work'){close();return;}
