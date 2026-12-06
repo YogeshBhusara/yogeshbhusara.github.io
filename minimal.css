@@ -464,10 +464,6 @@ footer.portfolio-footer { display:block; border-top:0; margin-top:var(--space-7)
   letter-spacing:-.035em;
   text-wrap:balance;
 }
-@media (hover:hover) and (pointer:fine) {
-  .experiment-card:hover h3, .career-entry summary:hover .career-company,
-  .top nav > a:hover { text-decoration:underline; text-underline-offset:.22em; }
-}
 
 #contact.connect { border-top:1px solid var(--line); padding-top:var(--space-6); }
 #contact.connect > h2 { font-size:var(--studio-heading); line-height:1.2; }
@@ -487,4 +483,31 @@ footer.portfolio-footer { display:block; border-top:0; margin-top:var(--space-7)
 .minimal-home #main > #contact {
   border-block-start: 0;
   padding-block-start: var(--section-gap);
+}
+
+/* Give the full accordion control a quiet hover surface. */
+.career-entry summary {
+  border-radius: 6px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .career-entry summary:hover {
+    background-color: color-mix(in srgb, var(--ink) 6%, var(--paper));
+  }
+}
+
+/* Soft hover surfaces for text links, without shifting adjacent content. */
+@media (hover: hover) and (pointer: fine) {
+  .minimal-home a:hover, .case a:hover {
+    text-decoration: none;
+  }
+  :is(.top nav, .intro-copy, .email-line, .footer-meta, .case) a:not(:is(.card, .gallery-case, .project-preview)):hover {
+    --link-hover-surface: color-mix(in srgb, var(--ink) 6%, var(--paper));
+    background-color: var(--link-hover-surface);
+    box-shadow: 0 0 0 4px var(--link-hover-surface);
+    border-radius: 4px;
+    text-decoration: none;
+  }
+  .experiment-card:hover {
+    background-color: color-mix(in srgb, var(--ink) 6%, var(--paper));
+  }
 }
