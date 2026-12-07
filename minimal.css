@@ -41,13 +41,7 @@ a:hover { color:inherit; }
  color:var(--on-accent);
 }
 .intro-links .link-note { color:inherit; font-size:var(--type-small); }
-@media (hover:hover) and (pointer:fine) {
- .introduction .intro-links a:hover { background:var(--article-surface); color:var(--ink); }
- .introduction .intro-links a:first-child:hover {
-  background:color-mix(in srgb,var(--highlight) 80%,white);
-  color:var(--on-accent);
- }
-}
+
 .new-section,.quiet-section { padding:0; border:0; margin:0; }
 #main > section + section { margin-block-start:var(--home-section-gap); }
 .section-heading,#work .section-head { padding:0; display:flex; flex-direction:row; align-items:baseline; justify-content:space-between; gap:var(--space-4); margin:0 0 var(--space-4); border:0; }
@@ -128,7 +122,7 @@ a:hover { color:inherit; }
 .copy-status { font-size:var(--type-small); color:var(--muted); }
 .social-links { display:flex; gap:var(--space-1); flex-wrap:wrap; margin-top:var(--space-4); }
 .social-links a { display:grid; place-items:center; width:44px; height:44px; border-radius:50%; color:var(--muted); }
-.social-links a:is(:hover,:focus-visible) { color:var(--ink); background:var(--article-surface); }
+.social-links a:is(:hover,:focus-visible) { color:var(--ink); }
 .social-links svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.65; stroke-linecap:round; stroke-linejoin:round; }
 footer { display:flex; justify-content:space-between; align-items:center; gap:var(--space-5); padding:var(--space-5) 0 var(--space-6); margin-top:var(--space-6); border-top:1px solid var(--line); color:var(--muted); font-size:var(--type-small); }
 footer a { min-height:44px; font-size:var(--type-small); }
@@ -211,7 +205,6 @@ footer a { min-height:44px; font-size:var(--type-small); }
  a:hover { color:var(--palette-focus); }
  [data-theme="dark"] a:hover { color:var(--palette-dark-accent); }
  [data-theme="dark"] .resume-button:hover { color:var(--paper); background:var(--palette-dark-hover); }
- .theme-toggle:hover,.project-arrows button:not(:disabled):hover,.copy-email:hover { background:var(--article-surface); }
  .copy-email:hover { color:var(--ink); }
  .resume-button:hover { color:var(--palette-paper); background:var(--palette-hover); }
  .article-card:hover,.experiment-card:hover { border-color:var(--muted); }
@@ -330,10 +323,10 @@ body { font-size:var(--type-body); font-weight:400; }
 
 /* Press feedback stays within each control's existing footprint. */
 @media (prefers-reduced-motion:no-preference) {
-  :where(.intro-links a,.social-links a,button:not(.gallery-select)) {
+  :where(.social-links a,button:not(.gallery-select,.theme-toggle,.copy-email,.project-arrows button)) {
     transition:transform 140ms var(--ease-out), background-color 140ms ease-out;
   }
-  :where(.intro-links a,.social-links a,button:not(.gallery-select)):active:not(:disabled):not([aria-disabled="true"]) {
+  :where(.social-links a,button:not(.gallery-select,.theme-toggle,.copy-email,.project-arrows button)):active:not(:disabled):not([aria-disabled="true"]) {
     transform:scale(.97);
   }
 }
@@ -482,29 +475,25 @@ footer.portfolio-footer { display:block; border-top:0; margin-top:var(--space-7)
   padding-block-start: var(--section-gap);
 }
 
-/* Give the full accordion control a quiet hover surface. */
-.career-entry summary {
-  border-radius: 6px;
+/* Text links gain contrast and prominent actions fade on hover. */
+:is(.top nav, .intro-copy, .email-line, .footer-meta, .case-links) a {
+  transition: color 150ms ease;
 }
-@media (hover: hover) and (pointer: fine) {
-  .career-entry summary:hover {
-    background-color: color-mix(in srgb, var(--ink) 6%, var(--paper));
-  }
+:is(.intro-links a, .gallery-case, .theme-toggle, .project-arrows button, .copy-email) {
+  transition: opacity 150ms ease;
 }
-
-/* Soft hover surfaces for text links, without shifting adjacent content. */
 @media (hover: hover) and (pointer: fine) {
   .minimal-home a:hover, .case a:hover {
     text-decoration: none;
   }
-  :is(.top nav, .intro-copy, .email-line, .footer-meta, .case) a:not(:is(.card, .gallery-case, .project-preview)):hover {
-    --link-hover-surface: color-mix(in srgb, var(--ink) 6%, var(--paper));
-    background-color: var(--link-hover-surface);
-    box-shadow: 0 0 0 4px var(--link-hover-surface);
-    border-radius: 4px;
-    text-decoration: none;
+  :is(.top nav, .intro-copy, .email-line, .footer-meta, .case-links) a:is(:hover, :focus-visible) {
+    color: var(--ink);
   }
-  .experiment-card:hover {
-    background-color: color-mix(in srgb, var(--ink) 6%, var(--paper));
+  :is(.intro-links a, .gallery-case, .theme-toggle, .project-arrows button, .copy-email):hover:not(:disabled):not([aria-disabled="true"]) {
+    opacity: .6;
+  }
+  .career-entry summary:hover .career-company,
+  .experiment-card:hover h3 {
+    opacity: .65;
   }
 }
