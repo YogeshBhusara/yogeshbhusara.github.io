@@ -1,30 +1,31 @@
-/* Hallmark · brand tokens: Flows-inspired cream and charcoal palette and locally hosted type */
+/* Hallmark · brand tokens: Orange and charcoal palette and locally hosted type */
 :root {
   --type-small: .875rem;
-  --type-body: 1rem;
-  --type-title: 1.5rem;
-  --font-body: "IBM Plex Sans", Arial, sans-serif;
+  --type-body: .875rem;
+  --type-title: 1rem;
+  --font-body: "Geist", Arial, sans-serif;
   --font-mono: "Geist Mono", "SFMono-Regular", Consolas, monospace;
   --palette-paper: #fdfcfc;
   --palette-ink: #141414;
   --palette-muted: #606060;
   --palette-line: #e2dfda;
   --palette-rule: #cbc7c0;
-  --palette-accent: #181818;
+  --highlight: #ef602a;
+  --palette-accent: #aa4015;
   --palette-orange: var(--palette-accent);
-  --palette-focus: #181818;
+  --palette-focus: #bb4616;
   --palette-grid: #d8d4ce;
   --palette-surface: #f2efea;
-  --palette-selection: #e9e3d9;
+  --palette-selection: #ffc7ae;
   --palette-hover: #363432;
   --palette-dark-paper: #151515;
   --palette-dark-ink: #f7f5f1;
   --palette-dark-muted: #bdb9b3;
   --palette-dark-line: #484643;
   --palette-dark-grid: #363431;
-  --palette-dark-accent: #ece4d8;
+  --palette-dark-accent: #ff824d;
   --palette-dark-orange: var(--palette-dark-accent);
-  --palette-dark-selection: #4b453d;
+  --palette-dark-selection: #824227;
   --palette-dark-hover: #ffffff;
   --palette-dark-surface: #252423;
   --palette-calendar-light: #e8e2f1;
@@ -47,3 +48,5 @@
   --palette-phone-grid: #a6b6a0;
   --backdrop: rgb(14 17 15 / .72);
 }
+
+[data-theme="dark"] { --highlight: var(--palette-dark-accent); }
