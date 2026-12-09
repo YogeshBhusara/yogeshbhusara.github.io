@@ -7,7 +7,7 @@
 .sheet-close { display:grid; place-items:center; pointer-events:auto; position:absolute; top:12px; right:16px; width:44px; height:44px; border:1px solid var(--line); border-radius:50%; color:var(--ink); background:var(--paper); cursor:pointer; }
 .case-sheet-content { padding:8px clamp(20px, 10vw - 40px, 48px) 64px; }
 .case-sheet-content > .case { max-width:880px; }
-.case-sheet .case h1,.protected-case h1 { max-width:100%; font-size:var(--studio-case-title); line-height:1.5; letter-spacing:normal; margin:16px 0; }
+.case-sheet .case h1,.protected-case h1 { max-width:100%; font-size:var(--studio-case-title); line-height:1.2; letter-spacing:normal; margin:16px 0; }
 .case-sheet .case .lead,.protected-case .lead { max-width:none; margin:0 0 32px; font-size:var(--type-body); line-height:1.42857; }
 .case-intro > .micro { color:var(--muted); }
 .case-cover { margin:32px 0; padding:24px; border-radius:16px; background:var(--article-surface); }
