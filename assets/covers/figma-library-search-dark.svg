@@ -1,1 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 240 180"><defs><pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M0 16V0H16" fill="none" stroke="#555451" stroke-width=".6"/></pattern></defs><rect width="240" height="180" fill="#252423"/><rect width="240" height="180" fill="url(#grid)"/><rect x="29" y="30" width="182" height="37" rx="8" fill="#333231" stroke="#555451" stroke-width="1.5"/><circle cx="49" cy="47" r="6.5" fill="none" stroke="#f6f5f2" stroke-width="2.5"/><path d="M54 52L60 58" stroke="#f6f5f2" stroke-width="2.5"/><text x="70" y="55" font-family="Helvetica,Arial,sans-serif" font-size="19" fill="#f6f5f2">Button</text><path d="M131 39V58" stroke="#ff824d" stroke-width="2"/><rect x="29" y="77" width="85" height="63" rx="7" fill="#ff824d" stroke="#f6f5f2" stroke-width="2.5"/><rect x="43" y="100" width="57" height="18" rx="9" fill="#ff824d"/><path d="M58 109H85" stroke="#f6f5f2" stroke-width="2.5"/><rect x="123" y="77" width="88" height="63" rx="7" fill="#333231" stroke="#555451"/><rect x="139" y="100" width="56" height="18" rx="9" fill="none" stroke="#bcbab6" stroke-width="2"/><path d="M154 109H180" stroke="#bcbab6" stroke-width="2.5"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="48" viewBox="0 0 64 48" font-family="Helvetica Neue, Arial, sans-serif" font-size="16" fill="#ededed">
+  <defs>
+    <linearGradient id="wash" x2="100%" y2="90%">
+      <stop stop-color="#312e3c"/><stop offset=".6" stop-color="#4e425d"/><stop offset="1" stop-color="#312e3c"/>
+    </linearGradient>
+    <radialGradient id="warm" cx="82%" cy="18%" r="78%">
+      <stop stop-color="#674f61"/><stop offset=".36" stop-color="#755144"/><stop offset="1" stop-color="#755144" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cool" cx="17%" cy="77%" r="68%">
+      <stop stop-color="#40546f"/><stop offset=".36" stop-color="#40546f" stop-opacity=".85"/><stop offset="1" stop-color="#40546f" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="64" height="48" fill="url(#wash)"/>
+  <rect width="64" height="48" fill="url(#warm)"/>
+  <rect width="64" height="48" fill="url(#cool)"/>
+  <rect x="10" y="8" width="44" height="12" rx="4" fill="#303030" stroke="#606060"/>
+  <g fill="none" stroke="#b5b5b5" stroke-width="1.3" stroke-linecap="round"><circle cx="17" cy="13.5" r="2.5"/><path d="m19 15.5 2 2m4-3.5h14"/></g>
+  <rect x="10" y="24" width="20" height="15" rx="4" fill="#303030" stroke="#b5b5b5"/><rect x="34" y="24" width="20" height="15" rx="4" fill="#303030" stroke="#606060"/>
+  <path d="M16 31.5h8m16 0h8" stroke="#b5b5b5" stroke-linecap="round" stroke-width="1.5"/>
+</svg>

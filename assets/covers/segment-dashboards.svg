@@ -1,1 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="600" height="450" viewBox="0 0 600 450" font-family="Arial, Helvetica, sans-serif"><defs><pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="#C7C5BF"/></pattern></defs><rect x="0" y="0" width="600" height="450" rx="0" fill="#E9E8E5" stroke="none"/><rect x="0" y="0" width="600" height="450" rx="0" fill="url(#grid)" stroke="none"/><text x="31" y="129" fill="#191918" font-size="24" font-weight="650">Audience priority</text><rect x="31" y="149" width="237" height="52" rx="7" fill="#EF602A" stroke="#C7C5BF"/><text x="44" y="181" fill="#171717" font-size="15" font-weight="500">01</text><text x="85" y="182" fill="#171717" font-size="20" font-weight="600">Field staff</text><rect x="31" y="214" width="237" height="52" rx="7" fill="#FCFBF9" stroke="#C7C5BF"/><text x="44" y="246" fill="#595751" font-size="15" font-weight="500">02</text><text x="85" y="247" fill="#191918" font-size="20" font-weight="600">Sales team</text><rect x="31" y="279" width="237" height="52" rx="7" fill="#FCFBF9" stroke="#C7C5BF"/><text x="44" y="311" fill="#595751" font-size="15" font-weight="500">03</text><text x="85" y="312" fill="#191918" font-size="20" font-weight="600">Everyone</text><path d="M268 175H294Q300 175 300 181V231Q300 237 306 237H333M326 229L334 237L326 245" fill="none" stroke="#595751" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><rect x="350" y="128" width="218" height="208" rx="9" fill="#FCFBF9" stroke="#C7C5BF"/><rect x="359" y="137" width="200" height="43" rx="5" fill="#EF602A" stroke="none"/><text x="371" y="165" fill="#171717" font-size="18" font-weight="650">Dashboard preview</text><text x="367" y="218" fill="#191918" font-size="25" font-weight="650">Field staff</text><rect x="366" y="233" width="186" height="37" rx="5" fill="#EF602A" stroke="none"/><text x="381" y="258" fill="#191918" font-size="17" font-weight="500">Shift schedule</text><rect x="366" y="280" width="186" height="37" rx="5" fill="#DBD9D4" stroke="none"/><text x="381" y="305" fill="#191918" font-size="17" font-weight="500">Route plan</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="450" viewBox="0 0 600 450" font-family="Helvetica Neue, Arial, sans-serif" font-size="16" fill="#343434">
+  <defs>
+    <linearGradient id="wash" x2="100%" y2="90%">
+      <stop stop-color="#eee6ea"/><stop offset=".6" stop-color="#d2c5e8"/><stop offset="1" stop-color="#eee6ea"/>
+    </linearGradient>
+    <radialGradient id="warm" cx="2%" cy="46%" r="78%">
+      <stop stop-color="#ffead5"/><stop offset=".36" stop-color="#f4c5a2"/><stop offset="1" stop-color="#f4c5a2" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cool" cx="79%" cy="72%" r="68%">
+      <stop stop-color="#b8d4e9"/><stop offset=".36" stop-color="#b8d4e9" stop-opacity=".85"/><stop offset="1" stop-color="#b8d4e9" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="450" fill="url(#wash)"/>
+  <rect width="600" height="450" fill="url(#warm)"/>
+  <rect width="600" height="450" fill="url(#cool)"/>
+  <rect x="132" y="96" width="336" height="236" rx="14" fill="#ffffff" stroke="#dddddd"/>
+  <text x="156" y="130" font-size="17" font-weight="500">Dashboard preview</text>
+  <rect x="156" y="148" width="288" height="40" rx="9" fill="#f1f1f1"/>
+  <rect x="159" y="151" width="138" height="34" rx="7" fill="#ffffff" stroke="#dddddd"/>
+  <text x="228" y="174" text-anchor="middle">Field staff</text>
+  <text x="370" y="174" text-anchor="middle" fill="#686868">Sales team</text>
+  <path d="M132 205h336M156 260h288" stroke="#dddddd"/>
+  <g fill="none" stroke="#686868" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="158" y="225" width="18" height="17" rx="3"/><path d="M162 223v5m10-5v5m-14 3h18"/>
+    <path d="m158 281 6-2 6 3 6-2v15l-6 2-6-3-6 2zm6-2v15m6-12v15"/>
+  </g>
+  <text x="192" y="240">Shift schedule</text><text x="192" y="295">Route plan</text>
+</svg>

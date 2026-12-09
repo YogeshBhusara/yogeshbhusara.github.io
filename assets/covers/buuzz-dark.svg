@@ -1,1 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="600" height="450" viewBox="0 0 600 450" font-family="Arial, Helvetica, sans-serif"><rect x="0" y="0" width="600" height="450" rx="0" fill="#252423" stroke="none"/><defs><pattern id="blocks" width="105" height="75" patternUnits="userSpaceOnUse" patternTransform="rotate(-19)"><rect x="4" y="4" width="96" height="65" rx="7" fill="#42403D" stroke="none"/></pattern></defs><rect x="0" y="0" width="600" height="450" rx="0" fill="url(#blocks)" stroke="none"/><rect x="35" y="110" width="139" height="42" rx="21" fill="#333231" stroke="#575551"/><circle cx="55" cy="131" r="5" fill="#FF824D"/><text x="70" y="137" fill="#F7F5F1" font-size="18" font-weight="500">Bike zone</text><path d="M71 336L203 295Q209 293 207 287L196 249Q194 242 201 240L437 162Q443 160 445 167L459 214Q461 220 468 217L524 198" fill="none" stroke="#333231" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" /><path d="M71 336L203 295Q209 293 207 287L196 249Q194 242 201 240L437 162Q443 160 445 167L459 214Q461 220 468 217L524 198" fill="none" stroke="#FF824D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><circle cx="71" cy="336" r="9" fill="#333231"/><circle cx="71" cy="336" r="6" fill="#FF824D"/><path d="M524 197C520 187 503 172 503 157A21 21 0 0 1 545 157C545 172 528 187 524 197Z" fill="#F7F5F1" stroke="#333231" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><text x="517" y="165" fill="#333231" font-size="22" font-weight="700">P</text><rect x="270" y="262" width="282" height="95" rx="9" fill="#FF824D" stroke="none"/><text x="292" y="296" fill="#171717" font-size="17" font-weight="500">Bike range</text><text x="292" y="332" fill="#171717" font-size="31" font-weight="650">58 km</text><rect x="436" y="300" width="10" height="20" rx="2" fill="#171717" stroke="#171717"/><rect x="451" y="300" width="10" height="20" rx="2" fill="#171717" stroke="#171717"/><rect x="466" y="300" width="10" height="20" rx="2" fill="#171717" stroke="#171717"/><rect x="481" y="300" width="10" height="20" rx="2" fill="#171717" stroke="#171717"/><rect x="496" y="300" width="10" height="20" rx="2" fill="none" stroke="#171717"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="450" viewBox="0 0 600 450" font-family="Helvetica Neue, Arial, sans-serif" font-size="16" fill="#ededed">
+  <defs>
+    <linearGradient id="wash" x2="100%" y2="90%">
+      <stop stop-color="#312e3c"/><stop offset=".6" stop-color="#4e425d"/><stop offset="1" stop-color="#312e3c"/>
+    </linearGradient>
+    <radialGradient id="warm" cx="82%" cy="18%" r="78%">
+      <stop stop-color="#674f61"/><stop offset=".36" stop-color="#755144"/><stop offset="1" stop-color="#755144" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cool" cx="17%" cy="77%" r="68%">
+      <stop stop-color="#40546f"/><stop offset=".36" stop-color="#40546f" stop-opacity=".85"/><stop offset="1" stop-color="#40546f" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="450" fill="url(#wash)"/>
+  <rect width="600" height="450" fill="url(#warm)"/>
+  <rect width="600" height="450" fill="url(#cool)"/>
+  <defs><clipPath id="map"><rect x="147" y="90" width="306" height="166" rx="12"/></clipPath></defs>
+  <rect x="146" y="89" width="308" height="248" rx="14" fill="#303030" stroke="#494949"/>
+  <g clip-path="url(#map)">
+    <rect x="147" y="90" width="306" height="166" fill="#3b3b3b"/>
+    <g transform="rotate(-18 300 173)" fill="none" stroke="#303030" stroke-width="9">
+      <path d="M112 117h400m-400 50h400m-400 50h400m-400 50h400M183 34v278m68-278v278m68-278v278m68-278v278m68-278v278"/>
+    </g>
+    <path d="m215 218 64-21-9-28 94-30" stroke="#b5b5b5" stroke-width="3" fill="none" stroke-linejoin="round"/>
+    <circle cx="215" cy="218" r="5" fill="#303030" stroke="#b5b5b5" stroke-width="2"/>
+    <path d="M364 139s-11-11-11-19a11 11 0 0 1 22 0c0 8-11 19-11 19Z" fill="#ededed"/><circle cx="364" cy="120" r="3.5" fill="#303030"/>
+  </g>
+  <text x="168" y="284" fill="#b5b5b5">Bike range</text>
+  <text x="168" y="314" font-size="20" font-weight="500">58 km</text>
+  <g fill="none" stroke="#b5b5b5" stroke-width="1.5"><rect x="390" y="287" width="38" height="15" rx="3"/><path d="M431 291v7"/></g>
+  <rect x="394" y="291" width="22" height="7" rx="1.5" fill="#b5b5b5"/>
+</svg>
