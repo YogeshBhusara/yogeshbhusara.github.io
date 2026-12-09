@@ -70,7 +70,7 @@
   .journal-shelf .journal-cover:hover, .journal-cover:active { transform: none; }
 }
 
-/* Numbered editorial section headings. */
+/* Editorial section headings. */
 :is(#work, #experience, #experiments, #notes, #about) > :is(.section-head, .section-heading) > h2 {
   display: flex;
   align-items: baseline;
@@ -79,10 +79,4 @@
   letter-spacing:normal;
   color:var(--ink);
   width:100%;
-}
-.section-number {
-  font:500 .8125rem/1 var(--font-mono);
-  color:var(--focus);
-  letter-spacing:.04em;
-  flex-shrink:0;
 }
