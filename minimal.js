@@ -1,4 +1,19 @@
 (() => {
+  const stack = document.querySelector('.photo-stack');
+  if (stack && stack.children.length > 1) {
+    const photos = Array.from(stack.children);
+    function labelPhoto() {
+      const current = stack.firstElementChild;
+      stack.setAttribute('aria-label', `Photo ${photos.indexOf(current) + 1} of ${photos.length}. ${current.alt}. Show next photo`);
+    }
+    stack.disabled = false;
+    labelPhoto();
+    stack.addEventListener('click', () => {
+      stack.append(stack.firstElementChild);
+      labelPhoto();
+    });
+  }
+
   const time = document.querySelector('[data-pune-time]');
   if (time) {
     const formatter = new Intl.DateTimeFormat('en-IN', {
