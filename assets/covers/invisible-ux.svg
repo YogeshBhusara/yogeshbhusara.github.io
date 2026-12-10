@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="48" viewBox="0 0 64 48" font-family="Helvetica Neue, Arial, sans-serif" font-size="16" fill="#343434">
   <defs>
     <linearGradient id="wash" x2="100%" y2="90%">
-      <stop stop-color="#eee6ea"/><stop offset=".6" stop-color="#d2c5e8"/><stop offset="1" stop-color="#eee6ea"/>
+      <stop stop-color="#f0dedf"/><stop offset=".6" stop-color="#e6c7cb"/><stop offset="1" stop-color="#f0dedf"/>
     </linearGradient>
     <radialGradient id="warm" cx="2%" cy="46%" r="78%">
-      <stop stop-color="#ffead5"/><stop offset=".36" stop-color="#f4c5a2"/><stop offset="1" stop-color="#f4c5a2" stop-opacity="0"/>
+      <stop stop-color="#f7e6da"/><stop offset=".36" stop-color="#e9bda9"/><stop offset="1" stop-color="#e9bda9" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="cool" cx="79%" cy="72%" r="68%">
-      <stop stop-color="#b8d4e9"/><stop offset=".36" stop-color="#b8d4e9" stop-opacity=".85"/><stop offset="1" stop-color="#b8d4e9" stop-opacity="0"/>
+      <stop stop-color="#cb9cab"/><stop offset=".36" stop-color="#cb9cab" stop-opacity=".85"/><stop offset="1" stop-color="#cb9cab" stop-opacity="0"/>
     </radialGradient>
   </defs>
   <rect width="64" height="48" fill="url(#wash)"/>
