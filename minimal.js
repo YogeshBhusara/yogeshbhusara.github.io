@@ -3,6 +3,8 @@
   if (stack && stack.children.length > 1) {
     const photos = Array.from(stack.children);
     const seal = stack.parentElement.querySelector('.studio-seal');
+    const swoosh = new Audio(new URL('assets/photo-swoosh.wav', document.currentScript.src).href);
+    swoosh.preload = 'auto';
     let advances = 0;
     function labelPhoto() {
       const current = stack.firstElementChild;
@@ -11,6 +13,10 @@
     stack.disabled = false;
     labelPhoto();
     stack.addEventListener('click', () => {
+      swoosh.currentTime = 0;
+      swoosh.play().catch(() => {
+        // The stack still advances if audio playback is unavailable.
+      });
       stack.append(stack.firstElementChild);
       advances += 1;
       seal?.style.setProperty('--seal-angle', `${advances * 360 / photos.length}deg`);

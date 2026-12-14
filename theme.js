@@ -1,6 +1,7 @@
 (() => {
   const storageKey = 'yb-portfolio-theme';
   const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+  const clickSoundUrl = new URL('assets/click.wav', document.currentScript.src);
   let preference = null;
   let toggle;
 
@@ -45,9 +46,17 @@
     icons.setAttribute('aria-hidden', 'true');
     icons.append(...toggle.children);
     toggle.append(icons);
+    // Restore the click sound pattern adapted from https://devchauhan.in.
+    const clickSound = new Audio(clickSoundUrl.href);
+    clickSound.volume = 0.5;
+    clickSound.preload = 'auto';
     toggle.hidden = false;
     updateTheme();
     toggle.addEventListener('click', () => {
+      clickSound.currentTime = 0;
+      clickSound.play().catch(() => {
+        // The theme still switches if audio playback is unavailable.
+      });
       toggle.classList.add('theme-toggle-animated');
       preference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
       updateTheme();
